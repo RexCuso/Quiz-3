@@ -1,0 +1,146 @@
+/* Estilos del cuerpo del documeto (fondo.) */
+body{
+background-image: url(../imagenes/Fondo-2.png);
+background-size: cover;
+background-position: center;
+}
+/* Estilos para las side bars, define su posicion   */
+#sideBar1{
+    display: grid;
+    /* float: left; */
+    position: fixed;
+    top: 300px; 
+
+}
+#sideBar2{
+    background-image: url(../imagenes/base.png);
+    background-size: cover;
+    background-position: center;
+    display: grid;
+    /* float: right; */ 
+    top: 100px; 
+    position: fixed;
+    right: 0;
+}
+
+/* estilos del contenedor principal, define como se acomodaran los elementos dentro
+--- de el y la distacia entre ellos  */
+#principal{
+    display: grid;
+    justify-content: center;
+    gap: 5px;
+}
+/* estilos del contenedor Linea que modifica como se veran los elementos dentro de el y
+-- la distancia entre ellos */
+.Linea{
+    display: flex;
+    gap: 5px;
+}
+/* estilos de los contenedores seccion que define su tamaño y sus bordes */
+.seccion{
+    min-width: 85px;
+    min-height: 85px;
+    max-width: 85px;
+    max-height: 85px;
+    border-radius: 20px;
+    border: 1px solid black;
+    text-align: center;
+    
+}
+/* Contenedor en el cual se muestra el resultado de la partida  */
+#Resultado{
+    display: flex;
+    font-family:sans-serif ;
+    font-size: larger;
+    color: #00ff00;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* los id espesificos dados a los contenedores seccion para darles fondo especifico y hover */
+#A1{
+    background-image: url(/Quiz-3/scr/imagenes/A1.png);
+    background-size: cover;
+    background-position: center;
+}
+#A2{
+    background-image: url(/Quiz-3/scr/imagenes/A2.png);
+    background-size: cover;
+    background-position: center;
+}
+#A3{
+    background-image: url(/Quiz-3/scr/imagenes/A3.png);
+    background-size: cover;
+    background-position: center;
+}
+#B1{
+    background-image: url(/Quiz-3/scr/imagenes/B1.png);
+    background-size: cover;
+    background-position: center;
+}
+#B2{
+    background-image: url(/Quiz-3/scr/imagenes/B2.png);
+    background-size: cover;
+    background-position: center;
+}
+#B3{
+    background-image: url(/Quiz-3/scr/imagenes/B3.png);
+    background-size: cover;
+    background-position: center;
+}
+#C1{
+    background-image: url(/Quiz-3/scr/imagenes/C1.png);
+    background-size: cover;
+    background-position: center;
+}
+#C2{
+    background-image: url(/Quiz-3/scr/imagenes/C2.png);
+    background-size: cover;
+    background-position: center;
+}
+#C3{
+    background-image: url(/Quiz-3/scr/imagenes/C3.png);
+    background-size: cover;
+    background-position: center;
+}
+#A1:hover,#A2:hover,#A3:hover,
+#B1:hover,#B2:hover,#B3:hover,
+#C1:hover,#C2:hover,#C3:hover{
+    background-image: url(/Quiz-3/scr/imagenes/anillo.gif);
+    background-size: cover;
+    background-position: center;
+
+}
+/* estilo que cambia el mouse en los botones */
+.BT, #reset, .seccion {
+  cursor: pointer;
+}
+/* los estilos del boton reset que le dan tamaño y una imagen de fondo  */
+#reset{
+    background-image: url(/Quiz-3/scr/imagenes/base.png);
+    background-size: cover;
+    background-position: center;
+    min-width: 85px;
+    min-height: 85px;
+    max-width: 85px;
+    max-height: 85px;
+    border-radius: 20px;
+}
+
+/* estilos de los botones con clase BT y de sus imagnes con clase BTimg */
+.BT{
+    background-image: url(/Quiz-3/scr/imagenes/base.png);
+    background-size: cover;
+    background-position: center;
+    min-width: 80px;
+    min-height: 80px;
+    max-width: 80px;
+    max-height: 80px;
+    border-radius: 20px;
+    font-size: xx-large;
+}      
+.BTimg{
+    min-width: 70px;
+    min-height: 70px;
+    max-width: 70px;
+    max-height: 70px;
+}
