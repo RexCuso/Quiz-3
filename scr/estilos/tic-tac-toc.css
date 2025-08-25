@@ -144,3 +144,33 @@ background-position: center;
     max-width: 70px;
     max-height: 70px;
 }
+label{
+    font-size: large;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: aliceblue;
+    background-color: gray;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+#vitoriaPvP1{
+    font-size: large;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: red;
+}
+#vitoriaPvP2{
+    font-size: large;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: rgb(215, 54, 215);
+}
+
+#vitoriaPvAI1{
+    font-size: large;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: aquamarine;
+}
+
+#vitoriaPvAI2{
+    font-size: large;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: rgb(115, 212, 115);
+}

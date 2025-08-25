@@ -10,14 +10,14 @@
         <h1>Juego de Tic Tac Toe</h1>
     </header>
    <!-- aqui estan los audios del documento -->
-    <audio id="Mfondo" src="scr/sonido/MANUAL.mp3"   loop hidden></audio>
+    <audio id="Mfondo" src="scr/sonido/MANUAL.mp3" autoplay loop hidden></audio>
     <audio id="Ssumit1" src="scr/sonido/submit.ogg"></audio>
     <audio id="Ssumit2" src="scr/sonido/submit.ogg"></audio>
     <audio id="StogleON" src="scr/sonido/item-toggle-on.ogg"></audio>
     <audio id="StogleOFF" src="scr/sonido/item-toggle-off.ogg"></audio>
     <!--el contenedor del sidebar1, tiene tres botones -->
     <aside id="sideBar1">
-        <button id="BTsonido" class="BT">🔊</button>
+        <button id="BTsonido" class="BT">⏸️</button>
         <label for="BTsonido">Musica </label>
         
         <a href="pagina-tic-tac-toe PvAI.html"><button id="BTPvAI" class="BT"><img class="BTimg" src="scr/imagenes/PvAI-2.png" alt="PvAI"></button></a> 
@@ -25,14 +25,12 @@
     </aside>
     <!--el contenedor del sidebar2, tiene los marcadores -->
     <aside id="sideBar2">
-        <label for="vitoriaPvP1">Victorias PvP Jugador <img src="scr/imagenes/RedStarRing.webp" height="40px" alt="Jugador 1"> </label><br>
+        <label for="vitoriaPvP1">Victorias PvP Del Jugador 1 </label><br>
         <h2 id="vitoriaPvP1"></h2>
-        <label for="vitoriaPvP2">Victorias PvP Jugador <img src="scr/imagenes/PurpleStarRing.webp" height="40px" alt="Jugador 2"></label><br>
+        <label for="vitoriaPvP2">Victorias PvP Del Jugador 2 </label><br>
         <h2 id="vitoriaPvP2"></h2>
-        <label for="vitoriaPvAI1">Victorias PvAI Del Usuario</label><br>
-        <h2 id="vitoriaPvAI1"></h2>
-        <label for="vitoriaPvAI2">Victorias PvAI Del IA</label><br>
-        <h2 id="vitoriaPvAI2"></h2>
+        <label for="resetM">Reiniciar Marcadores</label>
+        <button id="resetM" class="BT"><img src="scr/imagenes/reset.png" alt=""></button>
 
     </aside>
     <!-- contenedor pricipal en donde esta el juego -->
@@ -57,14 +55,11 @@
         <!-- contenedor donde se imprime el restado de una partida -->
         <div id="Resultado"></div>
         <!-- boton para limpiar el tablero  -->
+         <label for="reset">limpiar tablero</label>
         <button id="reset"><img src="scr/imagenes/reset.png" alt=""> </button>
     </div>
 
-    
-
-    
-
-<script src="/Quiz-3/scr/js/tic-tac-toc.js"></script>
+<script src="scr/js/tic-tac-toc.js"></script>
 
 </body>
 </html>

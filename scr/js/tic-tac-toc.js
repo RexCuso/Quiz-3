@@ -9,12 +9,13 @@ const Mfondo = document.getElementById("Mfondo");
 /* Contenedores */
 const lista = [...document.getElementsByClassName("seccion")];
 const Resultado = document.getElementById("Resultado");
+const marcadorPvP1 = document.getElementById("vitoriaPvP1");
+const marcadorPvP2 = document.getElementById("vitoriaPvP2");
 
 /* Botones */
 const BTsonido = document.getElementById("BTsonido");
 const reset = document.getElementById("reset");
-const BTpvp = document.getElementById("BTpvp");
-const BTPvAI = document.getElementById("BTPvAI");
+const resetM = document.getElementById("resetM");
 
 /*  elementos propios del js */
 let comprobante = ["", "", "", "", "", "", "", "", ""];
@@ -22,12 +23,36 @@ let vasios = [];
 let turno = true;
 let Endgame = false;
 const texGanador = document.createElement("h3");
+let contadorPvP1 = 0;
+let contadorPvP2 = 0;
 
 /*  constante para definir la victoria de un jugador */
 const Victoria = [
   [0,1,2],[3,4,5],[6,7,8],[0,3,6],
   [1,4,7],[2,5,8],[0,4,8],[2,4,6]          
 ];
+
+/* Creo que el nombre lo deja claro, pero esta funcion actualisa los marcadores */
+function actualizarMarcadores() {
+  marcadorPvP1.textContent = contadorPvP1;
+  marcadorPvP2.textContent = contadorPvP2;
+}
+/* esta fucion guardara los marcadores en lS(localStorage) */
+function guardarMarcadores() {
+  localStorage.setItem("marcadorPvP1", contadorPvP1);
+  localStorage.setItem("marcadorPvP2", contadorPvP2);
+}
+
+/* esta fucion traera el valor de los marcadores en lS  */
+function cargarMarcadores() {
+  const p1 = localStorage.getItem("marcadorPvP1");
+  const p2 = localStorage.getItem("marcadorPvP2");
+
+  contadorPvP1 = p1 !== null ? parseInt(p1) : 0;
+  contadorPvP2 = p2 !== null ? parseInt(p2) : 0;
+
+  actualizarMarcadores();
+}
 
 /*  Función para verificar victoria */
 function verificarVictoria() {
@@ -50,7 +75,7 @@ function jugarTurno(index, jugador, Fdirecion, sonido) {
   sonido.play();
   comprobante[index] = jugador;
   const ganador = verificarVictoria();
-
+  /* Muestra el texto de quioen gano */
   if (ganador) {
     texGanador.textContent = `¡Ganó el jugador ${ganador === "x" ? "1" : "2"}! `;
     Resultado.innerHTML = "";
@@ -61,6 +86,17 @@ function jugarTurno(index, jugador, Fdirecion, sonido) {
     iconoGanador.src = Fdirecion;
     iconoGanador.style.height = "50px";
     Resultado.appendChild(iconoGanador);
+      /* suma las victorias al marcador  */
+      if (ganador === "x") {
+        contadorPvP1++;
+      } else if (ganador === "O") {
+        contadorPvP2++;
+      }
+
+    actualizarMarcadores();
+    guardarMarcadores();
+  Endgame = true;
+
   } else if (!comprobante.includes("")) {
     texGanador.textContent = "¡Empate!";
     Resultado.innerHTML = "";
@@ -68,11 +104,6 @@ function jugarTurno(index, jugador, Fdirecion, sonido) {
     Endgame = true;
   }
 }
-
-BTpvp.addEventListener('click',
-  
-)
-
 
 /*  dar sonido a las seciones del juego */
 lista.forEach((casilla, index) => {
@@ -98,6 +129,18 @@ reset.addEventListener('click', () => {
   Endgame = false;
   StogleON.play();
 });
+/*  Botón para reiniciar el marcador PvP */
+resetM.addEventListener("click", () => {
+  contadorPvP1 = 0;
+  contadorPvP2 = 0;
+  actualizarMarcadores();
+  guardarMarcadores();
+  StogleON.play();
+});
+
+/* llamar a las funciones para mantener los cargadores al dia */
+actualizarMarcadores();
+cargarMarcadores();
 
 /*  Botón de sonido */
 BTsonido.addEventListener("click", () => {
@@ -114,26 +157,3 @@ BTsonido.addEventListener("click", () => {
 
 /* tube que usar chat gpt para restruturar el orden del codigo y aydarme con 
 detener el poder marcar casillas tras que alguien gane  */
-
-
-
-
-
-
-
-
-/* for (let i = 0; i < espacios.length; i++) { // recorre la lista espacios
-        if (espacios[i] === "") {
-            vasios.push(i) // ingresa las posiciones libres en la lista vacia
-        }
-       }
-    if (jugador == false && vasios.length > 0) {
-        console.log(vasios);
-        let aleatorio = Math.floor(Math.random() * vasios.length) //crea un numero aleatorio entre cero y la cantidad de posiciones vacias
-        console.log(aleatorio);
-        const elementoAleatorio = vasios[aleatorio]; // guarda la posicion aleatoria
-        setTimeout(() => {
-           celdasDom[elementoAleatorio].textContent = "O" // cambia el contenido de la celda aleatoria
-        }, 500);
-        espacios[elementoAleatorio] = "O"
-        jugador = true */
